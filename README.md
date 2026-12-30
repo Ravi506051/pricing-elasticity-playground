@@ -1,44 +1,50 @@
 # Pricing Elasticity Playground
 
-A small log-log regression exercise for estimating the association between price and unit demand in a synthetic store panel.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-Linear%20Algebra-013243)
+![Analytics](https://img.shields.io/badge/Analytics-Pricing-8E5C32)
 
-**Stack:** Python ? NumPy ? regression ? pricing analytics
+A reproducible synthetic-store experiment that estimates price elasticity with a simple log-log least-squares model.
 
-## Features
+## What this project demonstrates
 
-- Generates store-week price, promotion and sales observations.
-- Fits a least-squares model in log units.
-- Reports the price coefficient and an approximate standard error.
-- Includes a promotion indicator in the regression.
+- Synthetic panel-data generation
+- Log-log regression without external ML dependencies
+- Promotion indicator modeling
+- Approximate coefficient standard errors
+- Clear distinction between association and causal impact
 
-## Method
+## Model
 
-The coefficient on log price is the estimated elasticity in this model. Store-level variation and random noise are part of the generated data.
+```text
+log(units) =
+  intercept
+  + elasticity * log(price)
+  + promotion coefficient
+  + store effect
+  + random noise
+```
+
+The coefficient on log price is reported as the estimated price elasticity.
 
 ## Run locally
 
-```bash
+```powershell
 python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
 
-## Data
+## Project structure
 
-All observations are simulated in `main.py`; no retailer data is used.
+```text
+pricing-elasticity-playground/
+|-- main.py
+|-- requirements.txt
+`-- README.md
+```
 
 ## Limitations
 
-The demo is not a causal experiment or a pricing recommendation. Real estimates need careful treatment of promotions, seasonality, stockouts and price selection.
-
-## Repository layout
-
-```text
-.
-??? main.py
-??? requirements.txt
-??? LICENSE
-??? README.md
-```
+This is a synthetic association study, not a causal experiment or a production pricing policy. Real elasticity analysis must account for seasonality, stockouts, competition and endogeneity.
